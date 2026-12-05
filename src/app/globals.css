@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    background: #080b0a;
+    color: #fff;
+    font-family: Inter, system-ui, sans-serif
+}
+
+input[type=range] {
+    accent-color: #19c37d
+}
+
+::-webkit-scrollbar {
+    width: 6px
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1f2a24;
+    border-radius: 9px
+}
