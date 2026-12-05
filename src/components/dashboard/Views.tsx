@@ -41,18 +41,18 @@ export function GoalsView() {
           onChange={(e) => setT(e.target.value)}
         />
         <button
-          onClick={() => {
-            if (n.trim() && +t > 0) {
-              addGoal(n.trim(), +t);
-              setN("");
-              setT("");
-            }
-          }}
-          className="flex items-center gap-1 bg-accent text-black font-semibold rounded-xl px-4 text-sm"
-        >
-          <Plus size={16} />
-          Add goal
-        </button>
+  onClick={() => {
+    if (n.trim() && +t > 0) {
+      addGoal(n.trim(), +t);
+      setN("");
+      setT("");
+    }
+  }}
+  className="flex w-full shrink-0 items-center justify-center gap-1 bg-accent text-black font-semibold rounded-xl px-4 py-2 text-sm sm:w-auto"
+>
+  <Plus size={16} />
+  Add goal
+</button>
       </div>
       {goals.length === 0 && (
         <p className="text-center text-gray-500 py-10">

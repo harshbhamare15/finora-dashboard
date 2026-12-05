@@ -36,24 +36,26 @@ export default function Header({
   ];
   return (
     <header className="flex flex-wrap items-center justify-between gap-4 mb-6">
-      <div>
-        <p className="flex items-center gap-2 text-sm text-gray-400">
-          Welcome back,
-          <span className="font-medium text-white">{name || "there"}</span>
-          <span className="grid h-5 w-5 place-items-center rounded-md bg-accent/15 text-accent">
+      <div className="min-w-0">
+        <p className="flex items-center gap-2 text-sm text-gray-400 min-w-0">
+          <span className="shrink-0">Welcome back,</span>
+          <span className="font-medium text-white truncate max-w-[10rem] sm:max-w-xs">
+            {name || "there"}
+          </span>
+          <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-accent/15 text-accent">
             <Hand size={12} />
           </span>
         </p>
         <h1 className="text-2xl font-bold">{title}</h1>
       </div>
-      <div className="flex items-center gap-2 sm:gap-3 relative">
+      <div className="relative ml-auto flex max-w-full flex-wrap items-center justify-end gap-2 sm:gap-3">
         {searchOpen && (
           <input
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search transactions…"
-            className="bg-surface border border-white/10 rounded-xl px-3 py-2 text-sm outline-none focus:border-accent w-40 sm:w-56"
+            className="bg-surface border border-white/10 rounded-xl px-3 py-2 text-sm outline-none focus:border-accent w-[calc(100vw-2rem)] max-w-full sm:w-56"
           />
         )}
         <button
@@ -62,18 +64,18 @@ export default function Header({
             setSearchOpen(!searchOpen);
             if (searchOpen) setQuery("");
           }}
-          className="h-10 w-10 grid place-items-center rounded-xl bg-surface border border-white/5 hover:border-accent/40"
+          className="h-10 w-10 shrink-0 grid place-items-center rounded-xl bg-surface border border-white/5 hover:border-accent/40"
         >
           <Search size={18} />
         </button>
-        <div className="relative">
+        <div className="sm:relative">
           <button
             aria-label="Notifications"
             onClick={() => {
               setBellOpen(!bellOpen);
               setRead(true);
             }}
-            className="h-10 w-10 grid place-items-center rounded-xl bg-surface border border-white/5 hover:border-accent/40 relative"
+            className="h-10 w-10 shrink-0 grid place-items-center rounded-xl bg-surface border border-white/5 hover:border-accent/40 relative"
           >
             <Bell size={18} />
             {!read && (
@@ -81,7 +83,7 @@ export default function Header({
             )}
           </button>
           {bellOpen && (
-            <div className="absolute right-0 mt-2 w-72 z-30 bg-surface border border-white/10 rounded-2xl p-3 shadow-2xl space-y-2">
+            <div className="absolute right-0 top-full mt-2 w-[min(18rem,calc(100vw-2rem))] z-30 bg-surface border border-white/10 rounded-2xl p-3 shadow-2xl space-y-2">
               {notes.map((n) => (
                 <div
                   key={n}
@@ -99,12 +101,12 @@ export default function Header({
         </div>
         <button
           onClick={onAdd}
-          className="flex items-center gap-1.5 h-10 px-4 rounded-xl bg-accent text-black text-sm font-semibold hover:opacity-90"
+          className="flex shrink-0 items-center gap-1.5 h-10 px-4 rounded-xl bg-accent text-black text-sm font-semibold hover:opacity-90"
         >
           <Plus size={16} />
           <span className="hidden sm:inline">Add</span>
         </button>
-        <div className="h-10 w-10 rounded-xl bg-surface border border-white/5 grid place-items-center font-bold text-accent">
+        <div className="h-10 w-10 shrink-0 rounded-xl bg-surface border border-white/5 grid place-items-center font-bold text-accent">
           {(name || "U")[0].toUpperCase()}
         </div>
       </div>
