@@ -41,16 +41,16 @@ Backend & auth, real bank-data integrations, budgets & recurring payments, multi
 
 ### Overview
 
-![Overview](screenshots/overview.png)
+![Overview](./screenshots/overview.png)
 
 ### Future Self
 
-![Future Self](screenshots/future-self.png)
+![Future Self](./screenshots/future-self.png)
 
 ### Cards
 
-![Cards](screenshots/cards.png)
+![Cards](./screenshots/cards.png)
 
 ### Saving Goal
 
-![Saving Goal](screenshots/saving-goal.png)
+![Saving Goal](./screenshots/saving-goal.png)
